@@ -34,7 +34,12 @@ export function getEnvType(hostname = window.location.hostname) {
   return fqdnToEnvType[hostname] || 'dev';
 }
 
+/**
+ * Set up block utils.
+ */
 export function setup() {
+  window.hlx = window.hlx || {};
+  window.hlx.RUM_GENERATION = 'project-1';
   window.hlx.codeBasePath = '';
   window.hlx.lighthouse = new URLSearchParams(window.location.search).get('lighthouse') === 'on';
 
@@ -44,12 +49,11 @@ export function setup() {
   }
 }
 
-setup();
+// setup();
 
 /**
  * Auto initializiation.
  */
-
 function init() {
   setup();
 }
@@ -479,28 +483,6 @@ export function createOptimizedPicture(src, alt = '', eager = false, breakpoints
   });
 
   return picture;
-}
-
-/**
- * Set up block utils.
- */
-export function setup() {
-  window.hlx = window.hlx || {};
-  window.hlx.RUM_GENERATION = 'project-1';
-  window.hlx.codeBasePath = '';
-  window.hlx.lighthouse = new URLSearchParams(window.location.search).get('lighthouse') === 'on';
-
-  const envType = getEnvType();
-  if (envType !== 'dev') {
-    window.hlx.codeBasePath = '/scripts';
-  }
-}
-
-/**
- * Auto initializiation.
- */
-function init() {
-  setup();
 }
 
 /**
