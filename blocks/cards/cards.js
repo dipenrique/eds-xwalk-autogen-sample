@@ -1,17 +1,43 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
-
 export default function decorate(block) {
-  /* change to ul, li */
-  const ul = document.createElement('ul');
-  [...block.children].forEach((row) => {
-    const li = document.createElement('li');
-    while (row.firstElementChild) li.append(row.firstElementChild);
-    [...li.children].forEach((div) => {
-      if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else div.className = 'cards-card-body';
-    });
-    ul.append(li);
+  const cards = [...block.children];
+  
+  // Create cards grid container
+  const cardsGrid = document.createElement('div');
+  cardsGrid.classList.add('cards-grid');
+  
+  cards.forEach((card) => {
+    const cardElement = document.createElement('div');
+    cardElement.classList.add('card');
+    
+    // Get card content
+    const [icon, title, description] = card.children;
+    
+    // Create card icon
+    if (icon) {
+      const cardIcon = document.createElement('div');
+      cardIcon.classList.add('card-icon');
+      cardIcon.innerHTML = icon.innerHTML;
+      cardElement.appendChild(cardIcon);
+    }
+    
+    // Create card title
+    if (title) {
+      const cardTitle = document.createElement('h3');
+      cardTitle.textContent = title.textContent;
+      cardElement.appendChild(cardTitle);
+    }
+    
+    // Create card description
+    if (description) {
+      const cardDesc = document.createElement('p');
+      cardDesc.textContent = description.textContent;
+      cardElement.appendChild(cardDesc);
+    }
+    
+    cardsGrid.appendChild(cardElement);
   });
-  ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));
-  block.replaceChildren(ul);
+  
+  // Clear block and add new structure
+  block.textContent = '';
+  block.appendChild(cardsGrid);
 }

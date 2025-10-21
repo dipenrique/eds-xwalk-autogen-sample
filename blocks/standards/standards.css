@@ -1,0 +1,54 @@
+.standards {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+
+.standards .standards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.standards .standard-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  border: 2px solid #f3f4f6;
+  transition: all 0.3s ease;
+}
+
+.standards .standard-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-5px);
+}
+
+.standards .standard-logo {
+  margin-bottom: 1.5rem;
+}
+
+.standards .standard-logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+}
+
+.standards .standard-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.standards .standard-card p {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .standards .standards-grid {
+    grid-template-columns: 1fr;
+  }
+}
